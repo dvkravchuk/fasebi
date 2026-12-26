@@ -1,15 +1,15 @@
 # fasebi
 
-MCP-сервер: ищет товары и цены в магазинах Грузии через tarifebi.ge, Gamige и Dazoge. Только чтение, аккаунты и ключи не нужны.
+MCP server that finds products and prices in Georgian shops through tarifebi.ge, Gamige and Dazoge. Read-only, no accounts or keys. The name is Georgian for "prices" (ფასები).
 
-| Инструмент | Что делает |
+| Tool | What it does |
 |---|---|
-| `search_products` | Поиск по всем источникам: товар, магазин, цена, город, ссылка |
-| `get_product` | Цены на один товар по штрихкоду |
+| `search_products` | Searches all sources: product, shop, price, city, link |
+| `get_product` | Prices of one product by barcode |
 
-## Запуск
+## Run
 
-Нужен Node.js 20 или новее. Это обычный stdio-сервер:
+Needs Node.js 20 or newer. It is a plain stdio server:
 
 ```sh
 npm install
@@ -17,14 +17,14 @@ npm test
 node index.js
 ```
 
-В MCPHub:
+In MCPHub or any other MCP client:
 
 ```json
 { "fasebi": { "command": "npx", "args": ["-y", "github:dvkravchuk/fasebi"] } }
 ```
 
-## Ограничения
+## Limits
 
-- Город известен только у tarifebi.ge. У Gamige и Dazoge всегда `unknown`.
-- Источники используют внутренний поиск своих сайтов и могут поменять его без предупреждения. Один сломанный источник попадает в `failed_sources`, остальные работают.
-- Ответы хранятся 10 минут. tarifebi.ge блокирует частые запросы.
+- Only tarifebi.ge knows the city. Gamige and Dazoge prices always have the city `unknown`.
+- The sources are the sites' own internal search endpoints and can change without notice. A broken source is listed in `failed_sources`, the others keep working.
+- Answers are cached for 10 minutes. tarifebi.ge blocks frequent requests.
