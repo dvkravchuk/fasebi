@@ -18,7 +18,7 @@ function createServer() {
     {
       instructions:
         'Prices in Georgian shops from tarifebi.ge, Gamige and Dazoge. ' +
-        'Translate groceries into Georgian, keep electronics models in Latin letters. Search items one at a time. ' +
+        'Georgian queries find the most, English is a good second try, Russian works only on Gamige. Keep electronics models in Latin letters. Send searches one at a time. ' +
         'A price whose city is not batumi does not prove the item is sold in Batumi.',
     },
   );
@@ -32,7 +32,7 @@ function createServer() {
         'Returns matches per source with every known shop price in GEL. tarifebi_batumi holds Batumi prices, the other sources cover all of Georgia. ' +
         'The search is fuzzy, so check that a match is the same model or size.',
       inputSchema: z.object({
-        query: z.string().trim().min(2).max(100).describe('2-4 words. Georgian for groceries, pharmacy and household (სანტე რძე), Latin brand and model for electronics (iphone 17 pro 256). Russian finds nothing.'),
+        query: z.string().trim().min(2).max(100).describe('2-4 words. Georgian finds the most (სანტე რძე), English can add more, Russian works only on Gamige. Electronics: brand and model in Latin letters (iphone 17 pro 256).'),
         batumi_only: z.boolean().default(false).describe('Only prices known to be from Batumi shops'),
         min_price: z.number().positive().optional().describe('GEL. Set it for expensive items to hide cases and cables'),
         max_price: z.number().positive().optional().describe('GEL'),
