@@ -1,0 +1,21 @@
+{
+  "name": "fasebi-mcp",
+  "version": "1.0.0",
+  "description": "MCP server that searches product prices in Georgian shops through tarifebi.ge, Gamige and Dazoge",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "fasebi-mcp": "index.js"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "~2.6.0",
+    "zod": "^4.2.0"
+  }
+}
