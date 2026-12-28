@@ -1,11 +1,11 @@
 {
-  "name": "fasebi-mcp",
+  "name": "georgia-prices-mcp",
   "version": "1.0.0",
   "description": "MCP server that searches product prices in Georgian shops through tarifebi.ge, Gamige and Dazoge",
   "private": true,
   "type": "module",
   "bin": {
-    "fasebi-mcp": "index.js"
+    "georgia-prices-mcp": "index.js"
   },
   "scripts": {
     "start": "node index.js",
