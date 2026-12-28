@@ -14,7 +14,7 @@ const reply = async (lookup) => {
 
 function createServer() {
   const server = new McpServer(
-    { name: 'fasebi', version: '1.0.0' },
+    { name: 'georgia-prices-mcp', version: '1.0.0' },
     {
       instructions:
         'Prices in Georgian shops from tarifebi.ge, Gamige and Dazoge. ' +

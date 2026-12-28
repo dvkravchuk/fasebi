@@ -11,7 +11,7 @@ async function getJson(url) {
   if (hit && Date.now() - hit.at < CACHE_MS) return hit.data;
 
   const res = await fetch(url, {
-    headers: { accept: 'application/json', 'user-agent': 'fasebi-mcp/1.0 (user-triggered price lookup)' },
+    headers: { accept: 'application/json', 'user-agent': 'georgia-prices-mcp/1.0 (user-triggered price lookup)' },
     signal: AbortSignal.timeout(15_000),
   });
   if (res.status === 404) return null;

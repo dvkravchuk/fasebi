@@ -1,6 +1,6 @@
-# fasebi
+# georgia-prices-mcp
 
-MCP server that finds products and prices in Georgian shops through tarifebi.ge, Gamige and Dazoge. Read-only, no accounts or keys. The name is Georgian for "prices" (ფასები).
+MCP server that finds products and prices in Georgian shops through tarifebi.ge, Gamige and Dazoge. Read-only, no accounts or keys.
 
 | Tool | What it does |
 |---|---|
@@ -20,7 +20,7 @@ node index.js
 In MCPHub or any other MCP client:
 
 ```json
-{ "fasebi": { "command": "npx", "args": ["-y", "github:dvkravchuk/fasebi"] } }
+{ "georgia-prices": { "command": "npx", "args": ["-y", "github:dvkravchuk/georgia-prices-mcp"] } }
 ```
 
 ## Limits
