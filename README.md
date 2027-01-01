@@ -9,7 +9,7 @@ MCP server that finds products and prices in Georgian shops through tarifebi.ge,
 
 ## Run
 
-Needs Node.js 20 or newer. It is a plain stdio server:
+Needs Node.js 20 or newer. By default it is a plain stdio server:
 
 ```sh
 npm install
@@ -22,6 +22,10 @@ In MCPHub or any other MCP client:
 ```json
 { "georgia-prices": { "command": "npx", "args": ["-y", "github:dvkravchuk/georgia-prices-mcp"] } }
 ```
+
+`node index.js --http` serves streamable HTTP on `127.0.0.1:8000/mcp` (`HOST` and `PORT` change that). It has no authorization of its own.
+
+On [Apify](https://apify.com) the repository builds as a Server Actor: `.actor/` has the definition, the Dockerfile and the start script. There each answered call charges the event `price-lookup`; anywhere else nothing is charged.
 
 ## Limits
 
