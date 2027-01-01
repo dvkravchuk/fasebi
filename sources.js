@@ -101,7 +101,9 @@ export function selectProducts(products, { minPrice = 0, maxPrice = Infinity, so
   return kept.slice(0, limit);
 }
 
-async function collect(lookups) {
+async function collect(all) {
+  const skipped = (process.env.SKIP_SOURCES ?? '').split(',');
+  const lookups = Object.fromEntries(Object.entries(all).filter(([name]) => !skipped.includes(name)));
   const settled = await Promise.allSettled(Object.values(lookups).map((run) => run()));
   const results = {};
   const failed = {};
