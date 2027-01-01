@@ -74,3 +74,13 @@ test('getProduct: unknown barcode in one source is not a failure', async () => {
   assert.deepEqual(results.dazoge, []);
   assert.deepEqual(failed, {});
 });
+
+test('SKIP_SOURCES leaves a source out', async (t) => {
+  process.env.SKIP_SOURCES = 'dazoge';
+  t.after(() => { delete process.env.SKIP_SOURCES; });
+  const asked = [];
+  globalThis.fetch = async (url) => { asked.push(new URL(url).host); return json(null, 404); };
+  const { results, failed } = await getProduct('1234567890123');
+  assert.deepEqual(asked, ['gamige.com']);
+  assert.deepEqual([results, failed], [{ gamige: [] }, {}]);
+});

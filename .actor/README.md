@@ -1,6 +1,6 @@
 # Georgia Shop Prices MCP
 
-Ask your AI assistant: "Where is an iPhone 17 Pro 256 cheapest in Georgia?" This MCP server searches product prices in shops of Georgia (the country): Carrefour, SPAR, Goodwill, Agrohub, 2 Nabiji, Nikora, Zoommer, Alta, iTechnics, Extra, Kontakt and more. It reads them from tarifebi.ge, Gamige and Dazoge.
+Ask your AI assistant: "Where is an iPhone 17 Pro 256 cheapest in Georgia?" This MCP server searches product prices in shops of Georgia (the country): Carrefour, SPAR, Goodwill, Agrohub, 2 Nabiji, Nikora, Zoommer, Alta, iTechnics, Extra, Kontakt and more. It reads them from tarifebi.ge and Gamige.
 
 - Groceries, electronics, appliances, pharmacy and household goods, prices in GEL.
 - Read-only. No accounts or keys besides your Apify token.
@@ -34,7 +34,7 @@ Georgian queries find the most, English is a good second try, Russian works only
 
 ## Limits
 
-- Only tarifebi.ge knows the city. Gamige and Dazoge prices always have the city `unknown`.
+- Only tarifebi.ge knows the city. Gamige prices always have the city `unknown`.
 - A source that does not answer is listed in `failed_sources`, the others keep working. tarifebi.ge blocks frequent requests.
 - Answers are kept for 10 minutes.
 - This is an unofficial tool, not connected with the shops or the sites. The sites can change without notice.
@@ -42,7 +42,7 @@ Georgian queries find the most, English is a good second try, Russian works only
 ## Cost
 
 - **Price lookup**: one event for each call in which at least one source answered. The price is on the **Pricing** tab.
-- **Platform usage** of the run that serves you, billed by Apify: computing time while the server is up.
+- **Platform usage** of the run that serves you, billed by Apify: computing time while the server is up, and proxy traffic. tarifebi.ge is asked through Apify's residential proxy in Georgia.
 
 ## Source code
 
