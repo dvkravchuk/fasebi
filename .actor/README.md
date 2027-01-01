@@ -41,8 +41,7 @@ Georgian queries find the most, English is a good second try, Russian works only
 
 ## Cost
 
-- **Price lookup**: one event for each call in which at least one source answered. The price is on the **Pricing** tab.
-- **Platform usage** of the run that serves you, billed by Apify: computing time while the server is up, and proxy traffic. tarifebi.ge is asked through Apify's residential proxy in Georgia.
+The server itself is free. You pay only the **platform usage** of the run that serves you, billed by Apify: computing time while the server is up, and proxy traffic. tarifebi.ge is asked through Apify's residential proxy in Georgia.
 
 ## Source code
 
