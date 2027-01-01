@@ -7,14 +7,14 @@ Ask your AI assistant: "Where is an iPhone 17 Pro 256 cheapest in Georgia?" This
 
 ## Connect
 
-The address is on the **Server** tab of this page: `https://<owner>--georgia-prices-mcp.apify.actor/mcp`. Send your [Apify API token](https://console.apify.com/settings/integrations) as a Bearer token:
+The address is on the **Server** tab of this page: `https://dvkravchuk--georgia-prices-mcp.apify.actor/mcp`. Send your [Apify API token](https://console.apify.com/settings/integrations) as a Bearer token:
 
 ```json
 {
   "mcpServers": {
     "georgia-prices": {
       "type": "http",
-      "url": "https://<owner>--georgia-prices-mcp.apify.actor/mcp",
+      "url": "https://dvkravchuk--georgia-prices-mcp.apify.actor/mcp",
       "headers": { "Authorization": "Bearer <APIFY_TOKEN>" }
     }
   }

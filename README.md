@@ -2,6 +2,8 @@
 
 MCP server that finds products and prices in Georgian shops through tarifebi.ge, Gamige and Dazoge. Read-only, no accounts or keys.
 
+**[Try it on Apify](https://apify.com/dvkravchuk/georgia-prices-mcp)**: hosted, nothing to install, paid per call. It needs an Apify account.
+
 | Tool | What it does |
 |---|---|
 | `search_products` | Searches all sources: product, shop, price, city, link |
