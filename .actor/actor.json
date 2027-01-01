@@ -1,7 +1,7 @@
 {
   "actorSpecification": 1,
   "name": "georgia-prices-mcp",
-  "title": "Georgia (Country) Prices MCP: Groceries & Electronics",
+  "title": "Georgia Prices MCP: Groceries & Electronics",
   "description": "MCP server that searches product prices in shops of Georgia (the country): Carrefour, SPAR, Goodwill, Nikora, Zoommer, Alta and more.",
   "version": "1.1",
   "buildTag": "latest",
