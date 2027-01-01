@@ -1,4 +1,6 @@
-# Georgia (Country) Prices MCP: Groceries & Electronics
+# Georgia Prices MCP: Groceries & Electronics
+
+**Georgia here is the country, not the US state.**
 
 Ask your AI assistant: "Where is an iPhone 17 Pro 256 cheapest in Georgia?" This MCP server searches product prices in shops of Georgia (the country): Carrefour, SPAR, Goodwill, Agrohub, 2 Nabiji, Nikora, Zoommer, Alta, iTechnics, Extra, Kontakt and more. It reads them from tarifebi.ge and Gamige.
 
