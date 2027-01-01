@@ -1,20 +1,24 @@
 #!/usr/bin/env node
-import { McpServer } from '@modelcontextprotocol/server';
+import { createServer as createHttpServer } from 'node:http';
+import { toNodeHandler } from '@modelcontextprotocol/node';
+import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
 import { serveStdio } from '@modelcontextprotocol/server/stdio';
 import * as z from 'zod';
+import { charge } from './apify.js';
 import { getProduct, searchProducts } from './sources.js';
 
 const annotations = { readOnlyHint: true, openWorldHint: true };
 
 const reply = async (lookup) => {
   const { results, failed } = await lookup;
+  await charge();
   const text = JSON.stringify({ currency: 'GEL', checked_at: new Date().toISOString(), ...results, failed_sources: failed });
   return { content: [{ type: 'text', text }] };
 };
 
 function createServer() {
   const server = new McpServer(
-    { name: 'georgia-prices-mcp', version: '1.0.0' },
+    { name: 'georgia-prices-mcp', version: '1.1.0' },
     {
       instructions:
         'Prices in Georgian shops from tarifebi.ge, Gamige and Dazoge. ' +
@@ -59,4 +63,17 @@ function createServer() {
   return server;
 }
 
-serveStdio(createServer);
+// No authorization and no Host check: the data is public and read-only.
+function serveHttp(host, port) {
+  const mcp = toNodeHandler(createMcpHandler(createServer));
+  createHttpServer((req, res) => {
+    const [pathname] = req.url.split('?');
+    if (pathname === '/mcp') return mcp(req, res);
+    // Hosts such as Apify ask for / to see that the server is up.
+    res.writeHead(pathname === '/' ? 200 : 404, { 'content-type': 'text/plain' });
+    res.end('georgia-prices-mcp: the MCP endpoint is /mcp\n');
+  }).listen(port, host, () => console.error(`Listening on http://${host}:${port}/mcp`));
+}
+
+if (process.argv.includes('--http')) serveHttp(process.env.HOST ?? '127.0.0.1', Number(process.env.PORT ?? 8000));
+else serveStdio(createServer);

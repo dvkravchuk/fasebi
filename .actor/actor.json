@@ -1,0 +1,15 @@
+{
+  "actorSpecification": 1,
+  "name": "georgia-prices-mcp",
+  "title": "Georgia Shop Prices MCP",
+  "description": "MCP server that searches product prices in shops of Georgia (the country): Carrefour, SPAR, Goodwill, Nikora, Zoommer, Alta and more.",
+  "version": "1.1",
+  "buildTag": "latest",
+  "dockerfile": "./Dockerfile",
+  "readme": "./README.md",
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp",
+  "defaultMemoryMbytes": 256,
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024
+}
